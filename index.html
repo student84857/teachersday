@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teachers Day</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:sans-serif; }
+  body, html { height:100%; width:100%; overflow:hidden; display:flex; justify-content:center; align-items:center; background:#f2c94c; }
+
+  .container {
+    perspective: 1000px;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+
+  .flip-card {
+    width:100%;
+    height:100%;
+    transition: transform 1s;
+    transform-style: preserve-3d;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .flip-card.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .front, .back {
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    backface-visibility: hidden;
+    flex-direction: column;
+    text-align:center;
+    padding: 20px;
+  }
+
+  .front { 
+    background:#f2c94c; 
+  }
+  .front h1 { font-size:2.5em; color:#fff; text-align:center; text-shadow: 2px 2px 5px #000; }
+  .front p { font-size:1.2em; color:#fff; margin-top:20px; }
+
+  .back { 
+    background: url('1693901824490.jpg') no-repeat center center; 
+    background-size: cover; 
+    transform: rotateY(180deg); 
+    color:#ff8c00; 
+    flex-direction:column; 
+    position:relative;
+    overflow-y:auto;
+  }
+
+  /* Overlay for text readability */
+  .back::before {
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.3);
+    z-index:1;
+  }
+
+  .speech { 
+    font-size:1.3em; 
+    color:#ff8c00; 
+    text-shadow: 0 0 5px #ffa500, 0 0 10px #ffb84d, 0 0 15px #ffc966;
+    z-index:2; 
+    position:relative; 
+    line-height:1.6em;
+    max-width:90%;
+    margin:auto;
+  }
+
+  .speech span { transition: color 0.3s; }
+
+  .credit { 
+    position:absolute; 
+    bottom:10px; 
+    right:10px; 
+    font-size:0.9em; 
+    color:#fff; 
+    z-index:2;
+  }
+
+  /* Confetti */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    top: -10px;
+    z-index:3;
+    opacity:0.8;
+    pointer-events:none;
+    animation: fall 3s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+
+  /* Plane + banner */
+  .plane-banner {
+    position: fixed;
+    top: 20%;
+    left: -300px;
+    display: flex;
+    align-items: center;
+    z-index: 5;
+    font-size: 2em;
+    color: #fff;
+    background: rgba(0,0,0,0.5);
+    padding: 10px 20px;
+    border-radius: 10px;
+    white-space: nowrap;
+    transform: rotate(-5deg);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  @keyframes flyAcross {
+    0% { left: -400px; }
+    100% { left: 110%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="flip-card" id="flipCard">
+    <!-- Front Screen -->
+    <div class="front">
+      <h1>Happy Teachers’ Day</h1>
+      <p>Tap to continue</p>
+    </div>
+
+    <!-- Back Screen -->
+    <div class="back">
+      <div class="speech" id="speechText">
+        <span>ఆదరణీయమైన అధ్యాపకుల గారికి, నా సహ విద్యార్థులారా, అందరికీ నా హృదయపూర్వక నమస్కారాలు.</span><br>
+        <span>ఈ రోజు మనం జరుపుకుంటున్న ప్రత్యేకమైన రోజు **ఉపాధ్యాయ దినోత్సవం**. డాక్టర్ సర్వేపల్లి రాధాకృష్ణన్ గారి జన్మదినం సందర్భంగా ఈ వేడుక జరుపుకుంటున్నాం.</span><br>
+        <span>ఉపాధ్యాయులు అంటే మనకు మార్గదర్శకులు. వారే మనకు జ్ఞానం నేర్పే గురువులు, మన జీవితానికి విలువలు చూపించే ప్రేరణలు.</span><br>
+        <span>తల్లిదండ్రులు మనకు జీవితం ఇస్తే, ఉపాధ్యాయులు ఆ జీవితానికి దిశను చూపిస్తారు.</span><br>
+        <span>**ముఖ్యంగా మన తల్లి మన మొదటి గురువు.** ఆమె మనకు మాటలు, నడక, విలువలు — అన్నిటి ప్రారంభం నేర్పుతుంది.</span><br>
+        <span>ఈ రోజు ప్రతి విద్యార్థి తరఫున నా గురువులందరికీ హృదయపూర్వక కృతజ్ఞతలు తెలుపుకుంటున్నాను.</span><br>
+        <span>**గురువే గోవిందుడు** అని మనం ఎందుకు అంటామో ఈ రోజు మళ్లీ మనకు గుర్తు చేస్తున్న సందర్భం ఇది.</span><br>
+        <span>మా హృదయాల లోతుల్లో నుండి – **అందరికీ ఉపాధ్యాయ దినోత్సవ శుభాకాంక్షలు.** ధన్యవాదాలు.</span>
+      </div>
+      <div class="credit">Made by LNS Srikrishna</div>
+      <audio id="speechAudio" src="teachersday.mp3"></audio>
+    </div>
+  </div>
+</div>
+
+<!-- Plane banner -->
+<div class="plane-banner" id="planeBanner">✈️ Happy Teachers’ Day</div>
+
+<script>
+const flipCard = document.getElementById('flipCard');
+const speechSpans = document.querySelectorAll('#speechText span');
+const audio = document.getElementById('speechAudio');
+const planeBanner = document.getElementById('planeBanner');
+
+// Tap to flip, play voice and confetti
+flipCard.addEventListener('click', () => {
+  flipCard.classList.add('flipped');
+  createConfetti();
+  audio.play();
+});
+
+// Line-by-line highlight (approximate)
+audio.addEventListener('play', () => {
+  let current = 0;
+  const highlightNext = () => {
+    if(current > 0) speechSpans[current-1].style.color = '#ff8c00';
+    if(current < speechSpans.length){
+      speechSpans[current].style.color = '#ffeb3b'; // highlighted orange
+      current++;
+      setTimeout(highlightNext, audio.duration / speechSpans.length * 1000);
+    }
+  };
+  highlightNext();
+});
+
+// After audio ends, plane flies
+audio.addEventListener('ended', () => {
+  planeBanner.style.visibility = 'visible';
+  planeBanner.style.animation = 'flyAcross 8s linear forwards';
+});
+
+// Confetti generator
+function createConfetti() {
+  for(let i=0;i<100;i++){
+    let confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.background = randomColor();
+    confetti.style.animationDuration = (2 + Math.random()*3) + 's';
+    confetti.style.width = confetti.style.height = (5 + Math.random()*5) + 'px';
+    document.body.appendChild(confetti);
+    setTimeout(() => { confetti.remove(); }, 5000);
+  }
+}
+
+function randomColor() {
+  const colors = ['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93'];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+</script>
+
+</body>
+</html>
